@@ -1,0 +1,38 @@
+# Kiro files
+.kiro/
+
+# Summary and documentation files
+*SUMMARY*.md
+*COMPLETION*.md
+*_FIX*.md
+LEARNING_PATH_STRUCTURE.md
+PROJECT_COMPLETION_SUMMARY.md
+TESTING_GUIDE.md
+THEME_INTEGRATION_GUIDE.md
+TOUCH_IMPLEMENTATION.md
+RESPONSIVE_IMPLEMENTATION.md
+
+# Demo and test files
+*-demo.html
+*-test.html
+QUICK_FIX.html
+test-simple.html
+
+# Test files
+**/*.test.js
+tests/
+
+# Mac files
+.DS_Store
+
+# Editor files
+.vscode/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

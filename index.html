@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Design Learning Hub</title>
+    <link rel="stylesheet" href="css/themes.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--color-background);
+            color: var(--color-text-primary);
+            transition: background 0.3s, color 0.3s;
+        }
+
+        /* Header */
+        .header {
+            background: var(--color-background);
+            border-bottom: 1px solid var(--color-border);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .sidebar-toggle {
+            background: none;
+            border: 1px solid var(--color-border);
+            padding: 0.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: var(--color-text-primary);
+        }
+
+        .sidebar-toggle:hover {
+            background: var(--color-surface);
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            color: var(--color-primary);
+            margin: 0;
+        }
+
+        .header-right {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .theme-btn {
+            background: none;
+            border: 1px solid var(--color-border);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            color: var(--color-text-primary);
+        }
+
+        .theme-btn:hover {
+            background: var(--color-surface);
+        }
+
+        /* Layout */
+        .container {
+            display: flex;
+            min-height: calc(100vh - 70px);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            background: var(--color-surface);
+            border-right: 1px solid var(--color-border);
+            padding: 1.5rem 0;
+            overflow-y: auto;
+            transition: transform 0.3s;
+            flex-shrink: 0;
+        }
+
+        .sidebar.hidden {
+            transform: translateX(-100%);
+            position: absolute;
+        }
+
+        .progress-tracker {
+            padding: 0 1rem 1rem;
+            border-bottom: 1px solid var(--color-border);
+            margin-bottom: 1rem;
+        }
+
+        .progress-tracker h3 {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--color-text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: var(--color-border);
+            border-radius: 3px;
+            overflow: hidden;
+            margin: 0.5rem 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--color-primary);
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        .progress-text {
+            font-size: 0.75rem;
+            color: var(--color-text-secondary);
+        }
+
+        .nav-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .category-title {
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--color-text-secondary);
+            padding: 0.5rem 1rem;
+            letter-spacing: 0.05em;
+        }
+
+        .topic-list {
+            list-style: none;
+        }
+
+        .topic-link {
+            display: block;
+            padding: 0.5rem 1rem 0.5rem 1.5rem;
+            color: var(--color-text-secondary);
+            text-decoration: none;
+            font-size: 0.8rem;
+            border-left: 3px solid transparent;
+            transition: all 0.15s;
+        }
+
+        .topic-link:hover {
+            background: var(--color-background);
+            color: var(--color-text-primary);
+            border-left-color: var(--color-primary);
+        }
+
+        .topic-link.active {
+            background: var(--color-background);
+            color: var(--color-primary);
+            border-left-color: var(--color-primary);
+            font-weight: 500;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 2rem;
+            max-width: 900px;
+            transition: margin 0.3s;
+        }
+
+        /* Homepage content styling */
+        .homepage-content h1 {
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .homepage-content h2 {
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .homepage-content p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .homepage-content .lead {
+            font-size: 1rem;
+        }
+
+        .homepage-content ul,
+        .homepage-content ol {
+            font-size: 0.9rem;
+        }
+
+        /* Topic content styling */
+        .topic-header {
+            margin-bottom: 2rem;
+        }
+
+        .topic-title {
+            font-size: 1.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .topic-meta {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            padding: 0.25rem 0.75rem;
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            font-size: 0.75rem;
+            color: var(--color-text-secondary);
+        }
+
+        .content-section {
+            margin-bottom: 2rem;
+        }
+
+        .content-section h2 {
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+            border-bottom: 2px solid var(--color-border);
+            padding-bottom: 0.5rem;
+        }
+
+        .content-section h3 {
+            font-size: 1.1rem;
+            margin: 1rem 0 0.5rem;
+        }
+
+        .content-section p {
+            line-height: 1.6;
+            color: var(--color-text-secondary);
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .content-section ul {
+            padding-left: 1.5rem;
+            line-height: 1.6;
+            color: var(--color-text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .content-section li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Content cards */
+        .content-card {
+            background: var(--color-surface);
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+        }
+
+        .content-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .content-card p,
+        .content-card li {
+            font-size: 0.9rem;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 0.625rem 1.25rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--color-primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--color-primary-hover);
+        }
+
+        .btn-secondary {
+            background: var(--color-surface);
+            color: var(--color-text-primary);
+            border: 1px solid var(--color-border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--color-border);
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header {
+                padding: 1rem;
+            }
+            
+            h1 {
+                font-size: 1.2rem;
+            }
+
+            .sidebar {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                height: calc(100vh - 70px);
+                z-index: 50;
+                box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+            }
+
+            .main-content {
+                margin-left: 0 !important;
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <button class="sidebar-toggle" id="sidebar-toggle-btn">☰</button>
+            <h1>System Design Learning Hub</h1>
+        </div>
+        <div class="header-right">
+            <button class="theme-btn" id="theme-toggle">🌙</button>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <!-- Progress -->
+            <div class="progress-tracker">
+                <!-- Will be populated by JavaScript -->
+            </div>
+
+            <!-- Navigation -->
+            <nav id="main-navigation">
+                <div class="nav-content">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content" id="main-content">
+            <!-- Content will be rendered here by JavaScript -->
+        </main>
+    </div>
+    
+    
+    <!-- JavaScript Files -->
+    <script src="js/utils.js"></script>
+    <script src="js/state.js"></script>
+    <script src="js/router.js"></script>
+    <script src="js/content.js"></script>
+    <script src="js/components/theme.js"></script>
+    <script src="js/components/navigation.js"></script>
+    <script src="js/components/search.js"></script>
+    <script src="js/components/progress.js"></script>
+    <script src="js/components/renderer.js"></script>
+    <script src="js/app.js"></script>
+
+    <script>
+        // Simple sidebar toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            const toggleBtn = document.getElementById('sidebar-toggle-btn');
+            const sidebar = document.getElementById('sidebar');
+            
+            if (toggleBtn && sidebar) {
+                toggleBtn.addEventListener('click', function() {
+                    sidebar.classList.toggle('hidden');
+                });
+            }
+
+            // Load saved theme
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                const themeBtn = document.getElementById('theme-toggle');
+                if (themeBtn) themeBtn.textContent = '☀️';
+            }
+        });
+    </script>
+</body>
+</html>

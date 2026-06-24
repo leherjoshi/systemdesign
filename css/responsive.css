@@ -1,0 +1,993 @@
+/* ============================================
+   RESPONSIVE CSS - Mobile-First Media Queries
+   Requirement 9.1, 9.2, 9.3, 7.5
+   
+   Breakpoints:
+   - Mobile: 320px (base/default)
+   - Tablet: 768px
+   - Desktop: 1024px
+   - Large Desktop: 1280px
+   ============================================ */
+
+/* ============================================
+   BASE MOBILE STYLES (320px and up)
+   Mobile-first approach - these are the defaults
+   ============================================ */
+
+/* Mobile typography adjustments */
+html {
+  font-size: 14px; /* Base: 14px for mobile (320px+) */
+}
+
+/* Typography scale for mobile (320px+) */
+h1 {
+  font-size: 1.75rem; /* 24.5px - Large headings scaled down for mobile */
+}
+
+h2 {
+  font-size: 1.5rem; /* 21px - Section headings */
+}
+
+h3 {
+  font-size: 1.25rem; /* 17.5px - Subsection headings */
+}
+
+h4 {
+  font-size: 1.125rem; /* 15.75px - Small headings */
+}
+
+h5, h6 {
+  font-size: 1rem; /* 14px - Minimal headings */
+}
+
+/* Adjust body text for readability on small screens */
+p, li {
+  font-size: 1rem; /* 14px base */
+  line-height: 1.6;
+}
+
+/* Mobile header adjustments */
+header {
+  padding: var(--spacing-md) var(--spacing-md);
+}
+
+.site-title {
+  font-size: 1.5rem;
+}
+
+.site-tagline {
+  font-size: 0.875rem;
+}
+
+.header-actions {
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  width: 100%;
+}
+
+/* Mobile sidebar - Collapsible navigation (< 768px) */
+.sidebar-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 280px;
+  max-width: 85vw; /* Don't exceed 85% of viewport width */
+  height: 100vh;
+  transform: translateX(-100%); /* Hidden by default on mobile */
+  z-index: 1000;
+  box-shadow: var(--shadow-xl);
+  transition: transform 0.3s ease-in-out;
+}
+
+.sidebar-nav.mobile-open {
+  transform: translateX(0); /* Slide in when open */
+}
+
+/* Sidebar hidden state for toggle button */
+.sidebar-nav.sidebar-hidden {
+  transform: translateX(-100%);
+}
+
+/* Sidebar overlay for mobile - backdrop when sidebar is open */
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.sidebar-overlay.active {
+  display: block;
+  opacity: 1;
+}
+
+/* Main content adjustments for mobile - no sidebar offset */
+.main-content {
+  max-width: 100%;
+  width: 100%;
+  padding: var(--spacing-md);
+  margin-left: 0; /* No sidebar offset on mobile */
+}
+
+/* Content wrapper */
+.content-section {
+  max-width: 100%;
+}
+
+/* Mobile menu toggle button - visible on mobile only */
+.mobile-menu-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xs);
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+  min-height: 44px; /* Touch-friendly */
+  width: 100%;
+}
+
+.mobile-menu-toggle:hover,
+.mobile-menu-toggle:focus {
+  background-color: var(--primary-hover);
+}
+
+.mobile-menu-toggle .hamburger-icon {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+/* Card spacing for mobile */
+.card,
+.topic-card,
+.practice-card {
+  padding: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+}
+
+/* Roadmap - Stack vertically on mobile */
+.roadmap {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md);
+}
+
+.roadmap-stage {
+  min-width: 100%;
+  padding: var(--spacing-md);
+}
+
+.roadmap-arrow {
+  transform: rotate(90deg);
+  font-size: var(--font-size-xl);
+  text-align: center;
+  margin: 0;
+}
+
+/* Grid layouts - Single column on mobile */
+.benefits-list,
+.features-list {
+  grid-template-columns: 1fr;
+  gap: var(--spacing-sm);
+}
+
+/* Content sections - Reduce padding on mobile */
+.hero-section,
+.intro-section,
+.importance-section,
+.learning-path-section,
+.get-started-section {
+  padding: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+}
+
+/* Search container adjustments */
+.search-container {
+  width: 100%;
+}
+
+.search-input {
+  width: 100%;
+  font-size: 1rem;
+}
+
+/* Diagrams - Scale to fit mobile without horizontal scroll */
+.diagram-container {
+  padding: var(--spacing-md);
+  overflow-x: auto; /* Allow scroll if absolutely necessary */
+  max-width: 100%;
+}
+
+.diagram-image,
+.diagram-container img,
+.diagram-container svg,
+.diagram-container canvas {
+  max-width: 100%;
+  height: auto;
+  width: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Ensure SVG diagrams scale properly */
+svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Practice question cards - Mobile adjustments */
+.practice-card-header {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-sm);
+}
+
+.difficulty-badge {
+  align-self: flex-start;
+}
+
+/* Footer adjustments */
+footer {
+  padding: var(--spacing-lg) var(--spacing-md);
+}
+
+.footer-content p {
+  font-size: 0.875rem;
+}
+
+/* ============================================
+   TOUCH-FRIENDLY INTERACTIONS - MOBILE
+   Requirement 9.4 - Touch-optimized interactions
+   Minimum 44px tap targets on mobile devices
+   ============================================ */
+
+/* Navigation links - Touch-friendly tap targets */
+.nav-link,
+.topic-link {
+  min-height: 44px;
+  padding: 0.75rem 1rem;
+}
+
+/* All buttons - Minimum 44px height */
+button,
+.btn,
+input[type="button"],
+input[type="submit"] {
+  min-height: 44px;
+  padding: 0.75rem 1rem;
+}
+
+/* Search elements - Touch-optimized */
+.search-input {
+  min-height: 44px;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+}
+
+.search-button {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.75rem 1rem;
+}
+
+/* Theme toggle - Adequate touch target */
+.theme-toggle {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.75rem;
+}
+
+/* Mobile menu toggle - Full width, touch-friendly */
+.mobile-menu-toggle {
+  min-height: 44px;
+  padding: 0.75rem 1rem;
+  width: 100%;
+}
+
+/* Form inputs - Touch-friendly heights */
+input[type="text"],
+input[type="search"],
+textarea,
+select {
+  min-height: 44px;
+  padding: 0.75rem 1rem;
+}
+
+/* Navigation category headers - Collapsible, touch-friendly */
+.nav-category-header,
+.category-title {
+  min-height: 44px;
+  padding: 0.75rem 1rem;
+}
+
+/* Related topic links - Adequate tap targets */
+.related-topic-link {
+  min-height: 44px;
+  padding: 0.625rem 1rem;
+}
+
+/* Search result items - Touch-friendly */
+.search-result-item {
+  min-height: 44px;
+  padding: 0.875rem 1rem;
+}
+
+/* Practice answer toggle buttons */
+.practice-answer-toggle {
+  min-height: 44px;
+  padding: 0.75rem 1.25rem;
+}
+
+/* Interview question toggle buttons */
+.interview-question-toggle {
+  min-height: 44px;
+  padding: 0.75rem 1rem;
+}
+
+/* Anchor links within topic cards */
+.topic-card a,
+.practice-card a {
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  display: inline-block;
+}
+
+/* Progress tracker elements */
+.progress-tracker button,
+.progress-tracker a {
+  min-height: 44px;
+  padding: 0.75rem 1rem;
+}
+
+/* Search clear button - Adequate touch target */
+.search-clear {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.75rem;
+}
+
+/* ============================================
+   SPACING BETWEEN INTERACTIVE ELEMENTS - MOBILE
+   Requirement 9.4 - Prevent mis-taps with adequate spacing
+   ============================================ */
+
+/* Navigation items - Spacing to prevent mis-taps */
+.nav-item {
+  margin-bottom: 0.25rem; /* 4px spacing between nav items */
+}
+
+.topic-list li {
+  margin-bottom: 0.25rem;
+}
+
+/* Button spacing - Horizontal layout */
+button + button,
+.btn + .btn {
+  margin-left: 1rem; /* 16px spacing */
+}
+
+/* Header actions - Vertical stacking on mobile with spacing */
+.header-actions {
+  gap: 1rem; /* 16px spacing between elements */
+}
+
+.header-actions button,
+.header-actions .btn,
+.header-actions .search-container {
+  margin-bottom: 0;
+}
+
+/* Related topics list - Spacing between links */
+.related-topics-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem; /* 12px spacing */
+}
+
+/* Practice cards - Spacing between interactive areas */
+.practice-card {
+  margin-bottom: 1.5rem;
+}
+
+.practice-card button {
+  margin-top: 1rem;
+}
+
+/* Interview questions - Spacing */
+.interview-question-item {
+  margin-bottom: 1rem;
+  padding: 1rem;
+}
+
+/* Category sections - Spacing */
+.nav-category {
+  margin-bottom: 1rem;
+}
+
+/* Search results - Spacing between items */
+.search-result-item + .search-result-item {
+  border-top: 1px solid var(--border-color);
+}
+
+/* ============================================
+   TOUCH FEEDBACK AND INTERACTION - MOBILE
+   Requirement 9.4 - Optimize for touch interaction
+   ============================================ */
+
+/* Prevent double-tap zoom on interactive elements */
+button,
+.btn,
+a,
+input,
+textarea,
+select {
+  touch-action: manipulation;
+}
+
+/* Active state feedback for touch */
+button:active,
+.btn:active,
+.nav-link:active,
+.topic-link:active,
+a:active {
+  opacity: 0.7;
+  transform: scale(0.97);
+  transition: all 0.1s ease;
+}
+
+/* Enhanced focus indicators for touch and accessibility */
+button:focus-visible,
+.btn:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* Larger tap areas for small interactive elements */
+.theme-toggle,
+.search-clear,
+.mobile-menu-toggle {
+  position: relative;
+}
+
+/* Ensure minimum width for icon-only buttons */
+.theme-toggle,
+.search-clear {
+  min-width: 44px;
+}
+
+/* Card buttons - Full width for easy tapping */
+.topic-card button,
+.practice-card button {
+  width: 100%;
+  min-height: 44px;
+}
+
+/* Sidebar close overlay - Touch-friendly */
+.sidebar-overlay {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Remove tap highlight on non-interactive elements */
+.difficulty-badge,
+.progress-bar,
+.diagram-container {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ============================================
+   TABLET STYLES (768px and up)
+   ============================================ */
+@media screen and (min-width: 768px) {
+  /* Increase base font size for tablet */
+  html {
+    font-size: 15px; /* Base: 15px for tablet (768px+) */
+  }
+  
+  /* Typography scale adjustments for tablet */
+  h1 {
+    font-size: 2rem; /* 30px - Larger headings on tablet */
+  }
+  
+  h2 {
+    font-size: 1.75rem; /* 26.25px */
+  }
+  
+  h3 {
+    font-size: 1.5rem; /* 22.5px */
+  }
+  
+  h4 {
+    font-size: 1.25rem; /* 18.75px */
+  }
+  
+  h5 {
+    font-size: 1.125rem; /* 16.875px */
+  }
+  
+  p, li {
+    font-size: 1rem; /* 15px base */
+    line-height: 1.65;
+  }
+  
+  /* Header adjustments for tablet */
+  header {
+    padding: var(--spacing-lg) var(--spacing-xl);
+  }
+  
+  .site-title {
+    font-size: 1.875rem; /* 28.125px */
+  }
+  
+  .site-tagline {
+    font-size: 1rem; /* 15px */
+  }
+  
+  .header-actions {
+    flex-direction: row;
+    gap: var(--spacing-md);
+  }
+  
+  /* Sidebar - Fixed position on tablet (visible by default) */
+  .sidebar-nav {
+    position: fixed;
+    transform: translateX(0); /* Always visible on tablet+ */
+    width: 280px;
+  }
+  
+  .sidebar-nav.sidebar-hidden {
+    transform: translateX(-100%); /* Allow hiding on tablet+ with toggle */
+  }
+  
+  /* Hide mobile toggle on tablet and above */
+  .mobile-menu-toggle {
+    display: none;
+  }
+  
+  /* Hide sidebar overlay on tablet and above */
+  .sidebar-overlay {
+    display: none !important;
+  }
+  
+  /* Main content with sidebar offset for tablet */
+  .main-content {
+    margin-left: 280px;
+    padding: var(--spacing-lg);
+    max-width: calc(100% - 280px);
+    width: calc(100% - 280px);
+  }
+  
+  .content-section {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  /* Grid layouts - 2 columns on tablet */
+  .benefits-list,
+  .features-list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-md);
+  }
+  
+  /* Roadmap - Horizontal layout with wrapping */
+  .roadmap {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+    padding: var(--spacing-lg);
+  }
+  
+  .roadmap-stage {
+    flex: 1 1 calc(50% - var(--spacing-md));
+    min-width: 200px;
+  }
+  
+  .roadmap-arrow {
+    transform: rotate(0deg);
+    flex: 0 0 auto;
+  }
+  
+  /* Content sections */
+  .hero-section,
+  .intro-section,
+  .importance-section,
+  .learning-path-section,
+  .get-started-section {
+    padding: var(--spacing-xl);
+  }
+  
+  /* Cards */
+  .card,
+  .topic-card,
+  .practice-card {
+    padding: var(--spacing-lg);
+  }
+  
+  /* Practice card header - Row layout */
+  .practice-card-header {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+  
+  .difficulty-badge {
+    align-self: auto;
+  }
+  
+  /* Diagrams - Better spacing on tablet */
+  .diagram-container {
+    padding: var(--spacing-xl);
+    max-width: 100%;
+  }
+  
+  .diagram-image,
+  .diagram-container img {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  
+  /* Touch targets - Slightly smaller on tablet (40px minimum) */
+  .nav-link,
+  .topic-link,
+  button,
+  .btn,
+  .search-input,
+  .theme-toggle,
+  input[type="text"],
+  input[type="search"],
+  input[type="button"],
+  input[type="submit"],
+  textarea,
+  select {
+    min-height: 40px;
+  }
+  
+  /* Horizontal button spacing on tablet */
+  button + button,
+  .btn + .btn,
+  .btn + button,
+  button + .btn {
+    margin-left: var(--spacing-md);
+  }
+  
+  .header-actions button,
+  .header-actions .btn {
+    margin-bottom: 0;
+  }
+}
+
+/* ============================================
+   DESKTOP STYLES (1024px and up)
+   ============================================ */
+@media screen and (min-width: 1024px) {
+  /* Standard desktop font size */
+  html {
+    font-size: 16px; /* Base: 16px for desktop (1024px+) */
+  }
+  
+  /* Typography scale for desktop */
+  h1 {
+    font-size: 2.25rem; /* 36px - Full size headings */
+  }
+  
+  h2 {
+    font-size: 1.875rem; /* 30px */
+  }
+  
+  h3 {
+    font-size: 1.5rem; /* 24px */
+  }
+  
+  h4 {
+    font-size: 1.25rem; /* 20px */
+  }
+  
+  h5 {
+    font-size: 1.125rem; /* 18px */
+  }
+  
+  h6 {
+    font-size: 1rem; /* 16px */
+  }
+  
+  p, li {
+    font-size: 1rem; /* 16px base */
+    line-height: 1.7;
+  }
+  
+  /* Header for desktop */
+  header {
+    padding: var(--spacing-lg) var(--spacing-xl);
+  }
+  
+  .site-title {
+    font-size: 2.25rem; /* 36px */
+  }
+  
+  .site-tagline {
+    font-size: 1rem; /* 16px */
+  }
+  
+  /* Main content area with sidebar offset */
+  .main-content {
+    margin-left: 280px;
+    padding: var(--spacing-xl);
+    max-width: calc(100% - 280px);
+    width: calc(100% - 280px);
+  }
+  
+  /* Content sections - Maximum width constraint */
+  .content-section {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  /* Grid layouts - Auto-fit columns on desktop */
+  .benefits-list,
+  .features-list {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--spacing-lg);
+  }
+  
+  /* Roadmap - Full horizontal layout */
+  .roadmap {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: var(--spacing-md);
+  }
+  
+  .roadmap-stage {
+    flex: 1;
+    min-width: 180px;
+  }
+  
+  /* Cards with enhanced spacing */
+  .card,
+  .topic-card,
+  .practice-card {
+    padding: var(--spacing-xl);
+    margin-bottom: var(--spacing-xl);
+  }
+  
+  /* Topic sections */
+  .topic-section {
+    padding: var(--spacing-xl);
+  }
+  
+  /* Content sections */
+  .hero-section,
+  .intro-section,
+  .importance-section,
+  .learning-path-section,
+  .get-started-section {
+    padding: var(--spacing-2xl);
+    margin-bottom: var(--spacing-2xl);
+  }
+  
+  /* Diagrams - Larger on desktop */
+  .diagram-container {
+    padding: var(--spacing-2xl);
+    max-width: 100%;
+  }
+  
+  .diagram-image,
+  .diagram-container img,
+  .diagram-container svg {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  
+  /* Desktop - Standard sizing for mouse interaction */
+  /* Touch targets can be smaller as mouse precision is higher */
+  button,
+  .btn,
+  input[type="button"],
+  input[type="submit"] {
+    min-height: 38px; /* Slightly smaller for desktop aesthetics */
+  }
+  
+  /* Navigation links - comfortable for mouse */
+  .nav-link,
+  .topic-link {
+    min-height: 40px;
+  }
+  
+  /* Hover states more prominent on desktop */
+  button:hover,
+  .btn:hover,
+  a:hover {
+    transition: all 0.2s ease;
+  }
+  
+  /* Remove active transform on desktop - less necessary */
+  button:active,
+  .btn:active,
+  a:active {
+    transform: none;
+  }
+}
+
+/* ============================================
+   LARGE DESKTOP STYLES (1280px and up)
+   ============================================ */
+@media screen and (min-width: 1280px) {
+  /* Maintain desktop font size for large screens */
+  html {
+    font-size: 16px; /* Base: 16px for large desktop (1280px+) */
+  }
+  
+  /* Typography - Slightly larger for large screens */
+  h1 {
+    font-size: 2.5rem; /* 40px - Extra large headings */
+  }
+  
+  h2 {
+    font-size: 2rem; /* 32px */
+  }
+  
+  h3 {
+    font-size: 1.75rem; /* 28px */
+  }
+  
+  h4 {
+    font-size: 1.5rem; /* 24px */
+  }
+  
+  h5 {
+    font-size: 1.25rem; /* 20px */
+  }
+  
+  p, li {
+    font-size: 1.0625rem; /* 17px - Slightly larger for readability */
+    line-height: 1.75;
+  }
+  
+  /* Header for large desktop */
+  header {
+    padding: var(--spacing-lg) var(--spacing-2xl);
+  }
+  
+  .site-title {
+    font-size: 2.5rem; /* 40px */
+  }
+  
+  .site-tagline {
+    font-size: 1.125rem; /* 18px */
+  }
+  
+  /* Sidebar can be slightly wider on large screens */
+  .sidebar-nav {
+    width: 300px;
+  }
+  
+  /* Main content with adjusted sidebar offset */
+  .main-content {
+    margin-left: 300px;
+    padding: var(--spacing-2xl);
+    max-width: calc(100% - 300px);
+    width: calc(100% - 300px);
+  }
+  
+  /* Content sections - Larger maximum width */
+  .content-section {
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  
+  /* Grid layouts - More columns possible */
+  .benefits-list,
+  .features-list {
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: var(--spacing-xl);
+  }
+  
+  /* Roadmap stages slightly larger */
+  .roadmap-stage {
+    min-width: 200px;
+    padding: var(--spacing-xl);
+  }
+  
+  /* Enhanced spacing for large screens */
+  .hero-section,
+  .intro-section,
+  .importance-section,
+  .learning-path-section,
+  .get-started-section {
+    padding: var(--spacing-3xl);
+    margin-bottom: var(--spacing-3xl);
+  }
+  
+  /* Diagrams - Maximum size on large desktop */
+  .diagram-container {
+    padding: var(--spacing-3xl);
+  }
+  
+  .diagram-image,
+  .diagram-container img,
+  .diagram-container svg {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+}
+
+/* ============================================
+   ULTRA-WIDE SCREENS (1920px and up)
+   Optional: Further optimizations for very large displays
+   ============================================ */
+@media screen and (min-width: 1920px) {
+  .content-section {
+    max-width: 1600px;
+  }
+  
+  .diagram-image,
+  .diagram-container img,
+  .diagram-container svg {
+    max-width: 1400px;
+  }
+}
+
+/* ============================================
+   PRINT STYLES
+   ============================================ */
+@media print {
+  /* Hide non-essential elements when printing */
+  .sidebar-nav,
+  .mobile-menu-toggle,
+  .theme-toggle,
+  .search-container,
+  .progress-tracker,
+  footer {
+    display: none;
+  }
+  
+  .main-content {
+    margin-left: 0;
+    max-width: 100%;
+    padding: 0;
+  }
+  
+  /* Ensure content flows properly */
+  .content-section {
+    page-break-inside: avoid;
+  }
+  
+  /* Optimize diagrams for printing */
+  .diagram-container {
+    page-break-inside: avoid;
+  }
+}
+
+/* ============================================
+   ACCESSIBILITY - REDUCED MOTION
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  .sidebar-nav {
+    transition: none;
+  }
+  
+  .roadmap-stage:hover .stage-number {
+    transform: none;
+  }
+}
